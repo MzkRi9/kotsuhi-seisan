@@ -24,7 +24,6 @@
     x: '<path d="M7 7l10 10M17 7L7 17"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
     sort: '<path d="M7 4v16M3.5 16.5L7 20l3.5-3.5M17 20V4M13.5 7.5L17 4l3.5 3.5"/>',
-    pencil: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
     alert: '<path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/>',
     info: '<path d="M12 11v5M12 7.5v.5"/><circle cx="12" cy="12" r="9"/>',
     list: '<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 12.5h8M8 16h5"/>',
