@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>交通費精算書作成</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="sheet-card" aria-label="交通費精算書">
+
+      <!-- 1行目：タイトル -->
+      <div class="title-wrap">
+        <input id="title" class="title-input" type="text" aria-label="タイトル" spellcheck="false" autocomplete="off">
+        <span class="title-hint"><span data-icon="pencil" data-size="14"></span>クリックで編集</span>
+      </div>
+
+      <!-- 2・3行目：精算日／申請人 -->
+      <div class="meta">
+        <div class="meta-row">
+          <span class="meta-label" id="settleLabel">精算日</span>
+          <button id="settleDate" type="button" class="field trigger date-trigger meta-field"
+                  aria-labelledby="settleLabel" aria-haspopup="dialog" aria-expanded="false">
+            <span data-icon="calendar" data-size="16"></span>
+            <span class="field-value"></span>
+          </button>
+        </div>
+        <div class="meta-row">
+          <label class="meta-label" for="applicant">申請人</label>
+          <input id="applicant" class="field meta-field" type="text" placeholder="氏名を入力" autocomplete="name">
+        </div>
+      </div>
+
+      <!-- 4行目：明細テーブル -->
+      <div class="table-block">
+        <div class="table-toolbar">
+          <div class="home-station">
+            <label class="meta-label" for="homeStation">最寄駅</label>
+            <input id="homeStation" class="field" type="text" placeholder="例）渋谷" autocomplete="off" spellcheck="false" aria-describedby="homeHint">
+            <button id="homeSave" type="button" class="btn btn-ink btn-sm" disabled>保存</button>
+            <button id="homeApply" type="button" class="btn btn-ink btn-sm" hidden>既存の行に反映</button>
+            <span class="home-hint" id="homeHint">保存すると、次に追加する行の乗車駅に入ります</span>
+          </div>
+          <div class="toolbar-right">
+            <button id="sortRows" type="button" class="btn btn-text">
+              <span data-icon="sort" data-size="15"></span>日付順に並べ替え
+            </button>
+            <span class="row-count" id="rowCount">0件</span>
+          </div>
+        </div>
+
+        <div class="table-scroll" id="tableScroll">
+          <table class="sheet" id="sheet">
+            <colgroup>
+              <col style="width:44px">
+              <col style="width:124px">
+              <col style="width:112px">
+              <col style="width:148px">
+              <col style="width:206px">
+              <col style="width:148px">
+              <col style="width:88px">
+              <col style="width:90px">
+              <col style="width:76px">
+              <col style="width:76px">
+            </colgroup>
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>日付</th>
+                <th>移動方法</th>
+                <th>乗車駅</th>
+                <th>経由駅</th>
+                <th>降車駅</th>
+                <th>往復／片道</th>
+                <th>片道運賃</th>
+                <th>金額</th>
+                <th><span class="visually-hidden">操作</span></th>
+              </tr>
+            </thead>
+            <!-- 明細（1件ごとに tbody.rec を JS で挿入） -->
+            <tbody id="addBody" class="add-body">
+              <tr>
+                <td colspan="10">
+                  <button id="addRow" type="button" class="btn btn-outline">
+                    <span data-icon="plus" data-size="16"></span>追加
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="8" class="total-label">合計</td>
+                <td colspan="2" class="total-value"><span class="total-num" id="total">0</span><span class="total-unit">円</span></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5行目：ダウンロード -->
+      <div class="actions">
+        <button id="download" type="button" class="btn btn-primary btn-lg">
+          <span data-icon="download" data-size="20"></span><span class="btn-label">PDFをダウンロード</span>
+        </button>
+        <div class="sub-actions">
+          <span>入力内容はこのブラウザに自動保存されます</span>
+          <button id="clearAll" type="button" class="btn-link">明細をクリア</button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
